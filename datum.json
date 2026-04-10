@@ -1,0 +1,35 @@
+{
+  "project": "FineLine",
+  "version": "0.1.0-alpha",
+  "research_datum": [
+    {
+      "id": "SHARD-01",
+      "concept": "Cognitive Scene Deconstruction",
+      "source": "VLM / Grounding Models",
+      "application": "Identify overall medium (e.g. watercolor) and segment all hierarchical subjects into distinct cognitive layers."
+    },
+    {
+      "id": "SHARD-02",
+      "concept": "Medium-Conditioned Redrafting",
+      "source": "Conditioned Generation / Style Analysis",
+      "application": "Generate semantic raster outlines for isolated objects based on 'what that object should look like in that medium'."
+    },
+    {
+      "id": "SHARD-03",
+      "concept": "Semantic Assembly (Layer Stacking)",
+      "source": "Compositing Logic",
+      "application": "Merge the independently re-drafted semantic layers (e.g., 'Boy', 'Tree', 'River') into a master layout."
+    },
+    {
+      "id": "SHARD-04",
+      "concept": "Vector Topology Synthesis",
+      "source": "Differentiable / Graph Vectorization",
+      "application": "Convert the cognitively assembled raster lines into optimal, plotter-ready SVG vector paths."
+    }
+  ],
+  "technical_constraints": {
+    "output_format": "SVG 1.1",
+    "path_continuity": "C1/C2",
+    "topology": "Topologically consistent / Watertight"
+  }
+}
