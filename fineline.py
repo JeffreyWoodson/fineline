@@ -151,10 +151,14 @@ def knit(centerline, radius, output):
     click.echo(f"Success! Hand-drawn fragments mathematically healed and saved to {output}")
 
 @cli.command()
-@click.option('--image', required=True, help='Path to the input image')
+@click.option('--image', required=False, help='Path to the input image')
 @click.option('--output', default='neural_lines.png', help='Path to save the neural lines')
 def neural_draw(image, output):
     """Intelligently extract line drawings using a Neural Network (ControlNet Lineart)."""
+    
+    if not image:
+        image = click.prompt("No --image specified. Please enter the path to the image (e.g., rocket.jpg)", type=click.Path(exists=True))
+
     click.echo(f"Initializing Neural Line Extractor for {image}...")
     
     try:
