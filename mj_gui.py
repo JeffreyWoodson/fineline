@@ -39,7 +39,7 @@ def upload_image(filepath):
     except Exception as e:
         return None
 
-def generate_prompt(source_img_path, style_img_paths, style_selection, subject):
+def generate_prompt(source_img_path, style_img_paths, style_selection, subject, structural_fidelity):
     try:
         if not source_img_path:
             return "Error: You must drag in a Photograph to Process."
@@ -66,7 +66,7 @@ def generate_prompt(source_img_path, style_img_paths, style_selection, subject):
         elif subject:
             base_style = f"A painting of {subject}, " + base_style
             
-        final_command = f"/imagine prompt: {source_url} {base_style} --sref {ref_url_string} --v 6.0"
+        final_command = f"/imagine prompt: {source_url} {base_style} --sref {ref_url_string} --iw {structural_fidelity} --v 6.0"
         return final_command
     except Exception as e:
         print("CRASH:", traceback.format_exc())
@@ -80,6 +80,7 @@ with gr.Blocks() as demo:
         with gr.Column():
             source_img = gr.Image(type="filepath", label="1. Drag Photograph to Process Here")
             subject = gr.Textbox(label="What is the subject?", placeholder="e.g., 'A towering Saturn V rocket'")
+            structural_fidelity = gr.Slider(minimum=0.0, maximum=2.0, value=2.0, step=0.1, label="Structural Fidelity (Image Weight: 2.0 = Strict Match)")
             style_dropdown = gr.Dropdown(choices=get_styles(), label="Curated Aesthetic Guide", value=get_styles()[0] if get_styles() else None)
         
         with gr.Column():
@@ -109,7 +110,7 @@ with gr.Blocks() as demo:
     
     generate_btn.click(
         fn=generate_prompt,
-        inputs=[source_img, style_state, style_dropdown, subject],
+        inputs=[source_img, style_state, style_dropdown, subject, structural_fidelity],
         outputs=[output_prompt]
     )
 
